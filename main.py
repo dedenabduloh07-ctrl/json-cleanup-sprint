@@ -6,6 +6,7 @@ survivors by ascending numeric id, and writes the JSON array to stdout
 with every field preserved. Written to /output/entry.txt.
 """
 import os
+from pathlib import Path
 
 PROGRAM = """// JSON cleanup: first record per id wins, sorted by numeric id.
 const chunks = [];
@@ -24,10 +25,9 @@ process.stdin.on("end", () => {
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(PROGRAM)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(PROGRAM, encoding="utf-8")
 
 
 if __name__ == "__main__":
